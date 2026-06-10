@@ -1,0 +1,26 @@
+package config
+
+import (
+	"os"
+)
+
+type Config struct {
+	AppEnv      string
+	Port        string
+	DatabaseURL string
+}
+
+func Load() Config {
+	return Config{
+		AppEnv:      getEnv("APP_ENV", "development"),
+		Port:        getEnv("PORT", "8080"),
+		DatabaseURL: getEnv("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/ravi_backend?sslmode=disable"),
+	}
+}
+
+func getEnv(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return fallback
+}
